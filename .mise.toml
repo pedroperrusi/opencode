@@ -1,0 +1,52 @@
+# OpenCode mise configuration
+# See: https://mise.jdx.dev/
+
+[tools]
+bun = "1.3.0"
+go = "1.24.0"
+node = "20"
+
+[env]
+# Set Node environment for development
+NODE_ENV = "development"
+
+[tasks.install]
+description = "Install all dependencies"
+run = "bun install"
+
+[tasks.dev]
+description = "Start OpenCode development server"
+run = "bun dev"
+
+[tasks.build]
+description = "Build OpenCode"
+run = """
+cd packages/opencode
+bun run script/build.ts
+"""
+
+[tasks.typecheck]
+description = "Run TypeScript type checking"
+run = "bun run typecheck"
+
+[tasks.setup]
+description = "Complete setup: install dependencies and trust config"
+run = """
+echo '📦 Installing dependencies...'
+bun install
+echo '✅ Setup complete! Run: mise run dev'
+"""
+
+[tasks.install-local]
+description = "Install OpenCode from local build to ~/.local/bin"
+run = """
+echo '🔨 Building OpenCode...'
+cd packages/opencode
+bun run script/build.ts
+echo '📦 Installing to ~/.local/bin...'
+mkdir -p ~/.local/bin
+cp dist/opencode-linux-x64/bin/opencode ~/.local/bin/opencode
+chmod +x ~/.local/bin/opencode
+echo '✅ OpenCode installed! Make sure ~/.local/bin is in your PATH'
+echo '   Run: opencode --version'
+"""
