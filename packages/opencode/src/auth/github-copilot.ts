@@ -1,12 +1,12 @@
 import z from "zod/v4"
-import { Auth } from "./index"
 import { NamedError } from "../util/error"
+import { Auth } from "./index"
 
 export namespace AuthGithubCopilot {
   const CLIENT_ID = "Iv1.b507a08c87ecfe98"
-  const DEVICE_CODE_URL = "https://github.com/login/device/code"
-  const ACCESS_TOKEN_URL = "https://github.com/login/oauth/access_token"
-  const COPILOT_API_KEY_URL = "https://api.github.com/copilot_internal/v2/token"
+  const DEVICE_CODE_URL = "https://bbraun.ghe.com/login/device/code"
+  const ACCESS_TOKEN_URL = "https://bbraun.ghe.com/login/oauth/access_token"
+  const COPILOT_API_KEY_URL = "https://api.bbraun.ghe.com/copilot_internal/v2/token"
 
   interface DeviceCodeResponse {
     device_code: string
